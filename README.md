@@ -120,3 +120,7 @@ The build can also be started manually from the Actions tab (`workflow_dispatch`
 ## License
 
 - **v1.0.2:** embedded the unified autoloader with Payload Manager NG v0.7.8 (14.23-compatible) and installed it to `/data/elnino_autoloader/autoload.elf`; the page now uses `file:/` handoff, fully offline.`n- **v1.0.1:** updated `frontend/elnino` with upstream ElNino 14.42 support by BreadJS (offsets `14.42.js`, boot/FontRanges `14.40 || 14.42` branches, commits `3a15add` and `d5c21ce`).
+
+## sideElninoLoader fork
+
+Fork of eymenhuda/elnino-autoloader (GPL-3.0), rebranded: titleId SIDE00001, local port 18183, data dir /data/side_elnino_loader. Independent AppCache origin from the upstream installer.
