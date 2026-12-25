@@ -34,7 +34,7 @@ jobs:
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: eymenhuda-elninoautoloader
+          name: sideElninoLoader-installer
           path: installer.elf
           retention-days: 30
 
@@ -44,11 +44,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          TAG="elnino-v1.0.4"
-          cp installer.elf eymenhuda-elninoautoloader.elf
+          TAG="side-v1.0.4-side1"
+          cp installer.elf sideElninoLoader-installer.elf
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" \
-              --title "ElNino eymenhuda's Fork v1.0.4" \
+              --title "sideElninoLoader v1.0.4-side1" \
               --notes "Offline ElNino WebKit autoloader installer for PS5 firmware 14.00-14.42. v1.0.4 embeds the unified autoloader with the original Payload Manager v0.6.6 (instead of Payload Manager NG) in its stock original theme, rebuilt with the latest PS5 Payload SDK (dfcd88c, supports firmware 1.00-14.42). It installs to /data/elnino_autoloader/autoload.elf, so the post-jailbreak handoff is fully offline. It also includes the upstream 14.42 offsets and boot/FontRanges support from ElNino. Install once: send the installer ELF to the PS5 via elfldr or Payload Manager. The browser caches the ElNino page, the ElNino eymenhuda's Fork app appears on the homescreen, and the installer exits. Reboot once, then launch ElNino eymenhuda's Fork from the homescreen. After the ElNino chain finishes, it hands off to the unified autoloader payload (ps5_autoloader/autoload.txt on USB or /data, otherwise Payload Manager). The ElNino chain and the payload handoff work fully offline."
           fi
-          gh release upload "$TAG" eymenhuda-elninoautoloader.elf --clobber
+          gh release upload "$TAG" sideElninoLoader-installer.elf --clobber
