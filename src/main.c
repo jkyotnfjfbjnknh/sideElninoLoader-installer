@@ -33,8 +33,8 @@
  * under /data so the cached ElNino page can pass elfldr a local file:/ URI
  * and never needs raw.githubusercontent.com at handoff time. */
 static int write_embedded_autoload(void) {
-    static const char dir[] = "/data/elnino_autoloader";
-    static const char path[] = "/data/elnino_autoloader/autoload.elf";
+    static const char dir[] = "/data/side_elnino_loader";
+    static const char path[] = "/data/side_elnino_loader/autoload.elf";
     unsigned char *inflated = NULL;
     const unsigned char *data = embedded_autoload_data;
     size_t size = embedded_autoload_orig_size;
